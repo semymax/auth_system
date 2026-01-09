@@ -1,0 +1,8 @@
+import bcrypt
+
+def hash_password(password: str) -> bytes:
+    salt = bcrypt.gensalt()
+    return bcrypt.hashpw(password.encode(), salt)
+
+def verify_password(password: str, password_hash: bytes) -> bool:
+    return bcrypt.checkpw(password.encode(), password_hash)
