@@ -5,7 +5,6 @@ from auth.service import register_user, authenticate_user
 @click.group()
 def cli():
     """ Basic authentication system """
-    init_db()
     
 @cli.command()
 @click.argument("username")
@@ -26,7 +25,11 @@ def login(username, password):
     if authenticate_user(username, password):
         click.echo(f"User logged in")
     else:
-        click.echo("username or password incorrect!")
+        click.echo("Invalid credentials")
+
+def main():
+    init_db()
+    cli()
 
 if __name__ == "__main__":
-    cli()
+    main()

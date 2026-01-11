@@ -7,3 +7,4 @@ venv/
 .coverage
 dist/
 build/
+auth.db
