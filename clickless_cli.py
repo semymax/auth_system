@@ -5,6 +5,8 @@ import getpass
 
 """ An interactive CLI that doesn't use click for abstraction """
 
+MAX_LOGIN_ATTEMPTS = 3
+
 def show_menu():
     print("\n===  Authentication System  ===")
     print("1 - Register")
@@ -27,6 +29,7 @@ def handle_login():
 
 def main():
     init_db()
+    login_attempts = 0
     
     while True:
         show_menu()
@@ -41,11 +44,18 @@ def main():
                 print(f"\nError: {e}")
 
         elif choice == "2":
+            if login_attempts >= MAX_LOGIN_ATTEMPTS:
+                print("Reached the limit of attempts, try again later.")
+                break
+
             if handle_login():
                 print("\nLogin succesful")
                 break
             else:
+                login_attempts += 1
+                remaining_logins = MAX_LOGIN_ATTEMPTS - login_attempts
                 print("\nInvalid credentials")
+                print(f"{remaining_logins} attempts left")
 
         elif choice == "3":
             print("\nExiting...")
