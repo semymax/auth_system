@@ -1,5 +1,10 @@
-from auth.repository import create_user, get_user_by_username
+from auth.repository import create_user, get_user_by_username, update_user_attempts
 from auth.security import hash_password, verify_password
+
+import time
+
+MAX_ATTEMPTS = 3
+LOCK_TIME = 300 # 5min
 
 def register_user(username: str, password: str) -> None:
     if not username or not password:
@@ -19,9 +24,26 @@ def authenticate_user(username: str, password:str) -> bool:
     if not username or not password:
         return False
     
-    user = get_user_by_username(username)
-    if not user:
+    row = get_user_by_username(username)
+    if not row:
         return False
     
-    _, _, password_hash = user
-    return verify_password(password, password_hash)
+    password_hash, attempts, lock_until = row
+    now = int(time.time())
+    
+    if lock_until and now < lock_until:
+        return False
+
+    if verify_password(password, password_hash):
+        update_user_attempts(username, 0, None)
+        return True
+    
+    attempts += 1
+    
+    if attempts > MAX_ATTEMPTS - 1:
+        lock_until = now + LOCK_TIME
+    else:
+        lock_until = None
+        
+    update_user_attempts(username, attempts, lock_until)
+    return False

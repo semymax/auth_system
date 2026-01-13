@@ -15,7 +15,9 @@ def init_db():
             id INTEGER PRIMARY KEY AUTOINCREMENT,
             username TEXT UNIQUE NOT NULL,
             password_hash BLOB NOT NULL,
-            created_at TIMESTAMP DEFAULT CREATE_TIMESTAMP
+            created_at TIMESTAMP DEFAULT CREATE_TIMESTAMP,
+            failed_attempts TIMESTAMP DEFAULT 0,
+            locked_until TIMESTAMP DEFAULT NULL
         )
     """)
     

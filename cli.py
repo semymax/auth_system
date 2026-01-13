@@ -25,7 +25,7 @@ def login(username, password):
     if authenticate_user(username, password):
         click.echo(f"User logged in")
     else:
-        click.echo("Invalid credentials")
+        click.echo("Something went wrong")
 
 def main():
     init_db()

@@ -5,6 +5,8 @@ import getpass
 
 """ An interactive CLI that doesn't use click for abstraction """
 
+# this implementation is mostly for trainning, not supposed to actually be integrated with the project
+
 MAX_LOGIN_ATTEMPTS = 3
 
 def show_menu():

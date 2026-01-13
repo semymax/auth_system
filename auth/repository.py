@@ -22,11 +22,23 @@ def get_user_by_username(username: str) -> Optional[tuple]:
     cursor = conn.cursor()
     
     cursor.execute(
-        "SELECT id, username, password_hash FROM users WHERE username = ?",
+        "SELECT password_hash, failed_attempts, locked_until FROM users WHERE username = ?",
         (username,)
     )
     row = cursor.fetchone()
-    conn.close
+    conn.close()
     
     return row
-        
+
+def update_user_attempts(username: str, attempts: int,lock_until: Optional[int]) -> None:
+    conn = get_connection()
+    cursor = conn.cursor()
+
+    cursor.execute(""" 
+        UPDATE users
+        SET failed_attempts = ?, locked_until = ?
+        WHERE username = ?
+    """, (attempts, lock_until, username))
+    conn.commit()
+    conn.close()
+    
